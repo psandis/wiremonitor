@@ -91,27 +91,27 @@ A fixed header shows:
 
 A live table of captured connections, newest first.
 
-| Column | Description |
-|--------|-------------|
-| ID | Connection ID |
-| Proto | TCP or UDP |
-| Source | Source IP and port |
-| Destination | Destination hostname or IP and port |
-| Dir | Direction: outbound / inbound / local |
-| State | Connection state (ESTABLISHED, TIME_WAIT, etc.) |
-| Process | Process name that opened the connection |
-| CC | Country code of the destination |
-| Last Seen | Timestamp of last activity |
+| Column      | Description                                     |
+| ----------- | ----------------------------------------------- |
+| ID          | Connection ID                                   |
+| Proto       | TCP or UDP                                      |
+| Source      | Source IP and port                              |
+| Destination | Destination hostname or IP and port             |
+| Dir         | Direction: outbound / inbound / local           |
+| State       | Connection state (ESTABLISHED, TIME_WAIT, etc.) |
+| Process     | Process name that opened the connection         |
+| CC          | Country code of the destination                 |
+| Last Seen   | Timestamp of last activity                      |
 
 Filter bar above the table:
 
-| Filter | Description |
-|--------|-------------|
-| Protocol | TCP or UDP |
-| Direction | outbound / inbound / local |
-| Process | Exact match on process name |
-| Country | Two-letter country code |
-| IP chip | Active when clicking a destination in Analyses — shows destination IP and clears on ✕ |
+| Filter    | Description                                                                           |
+| --------- | ------------------------------------------------------------------------------------- |
+| Protocol  | TCP or UDP                                                                            |
+| Direction | outbound / inbound / local                                                            |
+| Process   | Exact match on process name                                                           |
+| Country   | Two-letter country code                                                               |
+| IP chip   | Active when clicking a destination in Analyses — shows destination IP and clears on ✕ |
 
 Direction is shown as an arrow badge: `→` outbound, `←` inbound, `⇄` local.
 
@@ -137,13 +137,13 @@ Stat tiles show key numbers: total connections, analyses, sessions, oldest recor
 
 ## Configuration
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `server.port` | `3311` | HTTP server port |
-| `server.host` | `127.0.0.1` | Bind address. Set to `0.0.0.0` to listen on all interfaces |
-| `server.openBrowser` | `true` | Open browser automatically on start |
-| `server.ssePollInterval` | `2000` | SSE poll interval in milliseconds |
-| `db.path` | | Absolute path to the SQLite database file |
+| Key                      | Default     | Description                                                |
+| ------------------------ | ----------- | ---------------------------------------------------------- |
+| `server.port`            | `3311`      | HTTP server port                                           |
+| `server.host`            | `127.0.0.1` | Bind address. Set to `0.0.0.0` to listen on all interfaces |
+| `server.openBrowser`     | `true`      | Open browser automatically on start                        |
+| `server.ssePollInterval` | `2000`      | SSE poll interval in milliseconds                          |
+| `db.path`                |             | Absolute path to the SQLite database file                  |
 
 Edit `~/.wiremonitor/config.json` to set values:
 
@@ -163,13 +163,13 @@ Edit `~/.wiremonitor/config.json` to set values:
 
 Or pass flags at startup:
 
-| Flag | Description |
-|------|-------------|
-| `--port <n>` | HTTP server port |
-| `--host <host>` | Bind address |
-| `--no-open` | Do not open the browser on start |
-| `--db <path>` | Path to the SQLite database file |
-| `--config` | Print current configuration and exit |
+| Flag            | Description                          |
+| --------------- | ------------------------------------ |
+| `--port <n>`    | HTTP server port                     |
+| `--host <host>` | Bind address                         |
+| `--no-open`     | Do not open the browser on start     |
+| `--db <path>`   | Path to the SQLite database file     |
+| `--config`      | Print current configuration and exit |
 
 ## Storage
 
@@ -179,8 +179,8 @@ Default root:
 ~/.wiremonitor/
 ```
 
-| Path | Description |
-|------|-------------|
+| Path                         | Description               |
+| ---------------------------- | ------------------------- |
 | `~/.wiremonitor/config.json` | wiremonitor configuration |
 
 Override the root:
@@ -193,14 +193,14 @@ export WIREMONITOR_HOME=/path/to/custom/root
 
 wiremonitor exposes a local REST API on the same port as the dashboard.
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/connections` | List connections |
-| GET | `/api/connections/:id` | Single connection detail |
-| GET | `/api/analyses` | List analyses |
-| GET | `/api/stats` | Database statistics |
-| GET | `/api/status` | Daemon status |
-| GET | `/api/events` | SSE stream — emits `connection` events as new records arrive |
+| Method | Path                   | Description                                                  |
+| ------ | ---------------------- | ------------------------------------------------------------ |
+| GET    | `/api/connections`     | List connections                                             |
+| GET    | `/api/connections/:id` | Single connection detail                                     |
+| GET    | `/api/analyses`        | List analyses                                                |
+| GET    | `/api/stats`           | Database statistics                                          |
+| GET    | `/api/status`          | Daemon status                                                |
+| GET    | `/api/events`          | SSE stream — emits `connection` events as new records arrive |
 
 All endpoints return JSON.
 
@@ -208,15 +208,15 @@ All endpoints return JSON.
 
 `GET /api/connections` accepts:
 
-| Parameter | Description |
-|-----------|-------------|
-| `limit` | Number of results (default: 100, max: 1000) |
-| `offset` | Pagination offset |
-| `since` | Unix timestamp in milliseconds — return connections after this time |
-| `protocol` | Filter by protocol: `TCP` or `UDP` |
-| `direction` | Filter by direction: `inbound`, `outbound`, or `local` |
-| `process` | Filter by process name (exact match) |
-| `dst_ip` | Filter by destination IP |
+| Parameter   | Description                                                         |
+| ----------- | ------------------------------------------------------------------- |
+| `limit`     | Number of results (default: 100, max: 1000)                         |
+| `offset`    | Pagination offset                                                   |
+| `since`     | Unix timestamp in milliseconds — return connections after this time |
+| `protocol`  | Filter by protocol: `TCP` or `UDP`                                  |
+| `direction` | Filter by direction: `inbound`, `outbound`, or `local`              |
+| `process`   | Filter by process name (exact match)                                |
+| `dst_ip`    | Filter by destination IP                                            |
 
 ## Agent Integration
 
@@ -226,11 +226,14 @@ Once installed globally (`npm install -g wiremonitor`), add a `SKILL.md` to your
 
 ```markdown
 ---
+
 name: wiremonitor
 description: View live network connections, AI analyses, and traffic statistics in a browser dashboard
 version: 1.0.0
 requires_binaries:
-  - wm
+
+- wm
+
 ---
 
 When the user asks about network traffic or wants to view connections visually, use the wiremonitor API:
@@ -244,17 +247,17 @@ When the user asks about network traffic or wants to view connections visually, 
 
 ## Tech Stack
 
-| Tool | Purpose |
-|------|---------|
-| TypeScript | Language |
-| Node.js 22+ | Runtime |
-| better-sqlite3 | Read-only SQLite access |
-| node:http | HTTP server, no framework |
+| Tool                    | Purpose                                         |
+| ----------------------- | ----------------------------------------------- |
+| TypeScript              | Language                                        |
+| Node.js 22+             | Runtime                                         |
+| better-sqlite3          | Read-only SQLite access                         |
+| node:http               | HTTP server, no framework                       |
 | Vanilla JS / HTML / CSS | Dashboard, no frontend framework, no build step |
-| Server-Sent Events | Real-time connection streaming |
-| Vitest | Testing |
-| Biome | Lint and format |
-| tsup | Build |
+| Server-Sent Events      | Real-time connection streaming                  |
+| Vitest                  | Testing                                         |
+| Biome                   | Lint and format                                 |
+| tsup                    | Build                                           |
 
 ## File Structure
 

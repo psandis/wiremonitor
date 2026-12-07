@@ -127,8 +127,9 @@ function applyFilters(list) {
 
 function linkifySummary(text) {
   const IP_RE = /\b(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\b/g;
-  return esc(text).replace(IP_RE, (_, ip) =>
-    `<span class="summary-ip" data-ip="${ip}">${ip}</span>`,
+  return esc(text).replace(
+    IP_RE,
+    (_, ip) => `<span class="summary-ip" data-ip="${ip}">${ip}</span>`,
   );
 }
 
@@ -200,7 +201,8 @@ async function loadConnections() {
 // ── SSE ──────────────────────────────────────────────────────────────────
 function setLivePill(state) {
   el.livePill.className = `live-pill live-${state}`;
-  el.livePill.textContent = state === "connected" ? "live" : state === "offline" ? "offline" : "connecting";
+  el.livePill.textContent =
+    state === "connected" ? "live" : state === "offline" ? "offline" : "connecting";
 }
 
 function flashLivePill() {
@@ -238,8 +240,16 @@ function initSSE() {
 
 // ── Analyses ─────────────────────────────────────────────────────────────
 const PORT_LABELS = {
-  21: "FTP", 22: "SSH", 25: "SMTP", 53: "DNS", 80: "HTTP",
-  443: "HTTPS", 587: "SMTP", 993: "IMAPS", 8080: "HTTP", 8443: "HTTPS",
+  21: "FTP",
+  22: "SSH",
+  25: "SMTP",
+  53: "DNS",
+  80: "HTTP",
+  443: "HTTPS",
+  587: "SMTP",
+  993: "IMAPS",
+  8080: "HTTP",
+  8443: "HTTPS",
 };
 
 async function renderAnalysisCard(a) {
@@ -265,28 +275,40 @@ async function renderAnalysisCard(a) {
         dest.get(destKey).count++;
       });
 
-      const blocks = [...byProcess.entries()].map(([proc, destinations]) => {
-        const label = labels[proc];
-        const procName = label ? `${esc(proc)} <span class="flag-proc-label">(${esc(label.name)})</span>` : esc(proc);
-        const procDesc = label?.description ? `<span class="flag-proc-desc">${esc(label.description)}</span>` : "";
-        const hasUnencrypted = [...destinations.values()].some(({ conn }) => conn.dst_port === 80);
-        const warnTag = hasUnencrypted ? `<span class="flag-warn-tag">⚠ unencrypted traffic</span>` : "";
+      const blocks = [...byProcess.entries()]
+        .map(([proc, destinations]) => {
+          const label = labels[proc];
+          const procName = label
+            ? `${esc(proc)} <span class="flag-proc-label">(${esc(label.name)})</span>`
+            : esc(proc);
+          const procDesc = label?.description
+            ? `<span class="flag-proc-desc">${esc(label.description)}</span>`
+            : "";
+          const hasUnencrypted = [...destinations.values()].some(
+            ({ conn }) => conn.dst_port === 80,
+          );
+          const warnTag = hasUnencrypted
+            ? `<span class="flag-warn-tag">⚠ unencrypted traffic</span>`
+            : "";
 
-        const destRows = [...destinations.values()].map(({ conn, id, count }) => {
-          const dest = conn.dst_hostname ?? conn.dst_ip ?? "?";
-          const port = conn.dst_port;
-          const portService = PORT_LABELS[port] ?? "";
-          const portStr = port ? `${port}${portService ? ` (${portService})` : ""}` : "—";
-          const countStr = count > 1 ? `${count} connections` : "1 connection";
-          const warn = port === 80 ? " flag-dest-warn" : "";
-          return `<div class="flag-dest${warn}" data-id="${esc(id)}" data-ip="${esc(conn.dst_ip)}" data-count="${count}">${esc(dest)}<span class="flag-dest-port">${portStr}</span><span class="flag-dest-count">${countStr}</span></div>`;
-        }).join("");
+          const destRows = [...destinations.values()]
+            .map(({ conn, id, count }) => {
+              const dest = conn.dst_hostname ?? conn.dst_ip ?? "?";
+              const port = conn.dst_port;
+              const portService = PORT_LABELS[port] ?? "";
+              const portStr = port ? `${port}${portService ? ` (${portService})` : ""}` : "—";
+              const countStr = count > 1 ? `${count} connections` : "1 connection";
+              const warn = port === 80 ? " flag-dest-warn" : "";
+              return `<div class="flag-dest${warn}" data-id="${esc(id)}" data-ip="${esc(conn.dst_ip)}" data-count="${count}">${esc(dest)}<span class="flag-dest-port">${portStr}</span><span class="flag-dest-count">${countStr}</span></div>`;
+            })
+            .join("");
 
-        return `<div class="flag-group">
+          return `<div class="flag-group">
           <div class="flag-proc-header">${procName}${warnTag}${procDesc}</div>
           <div class="flag-dest-list">${destRows}</div>
         </div>`;
-      }).join("");
+        })
+        .join("");
 
       flagsHtml = `<div class="analysis-flags">${blocks}</div>`;
     }

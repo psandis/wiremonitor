@@ -196,9 +196,15 @@ body {
   background: var(--red);
 }
 @keyframes live-flash {
-  0% { box-shadow: 0 0 0 0 rgba(75, 140, 247, 0.5); }
-  70% { box-shadow: 0 0 0 6px rgba(75, 140, 247, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(75, 140, 247, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(75, 140, 247, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(75, 140, 247, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(75, 140, 247, 0);
+  }
 }
 .live-pill.flash {
   animation: live-flash 0.6s ease-out;
@@ -228,7 +234,9 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background 120ms, color 120ms;
+  transition:
+    background 120ms,
+    color 120ms;
   line-height: 1;
 }
 .theme-toggle:hover {
